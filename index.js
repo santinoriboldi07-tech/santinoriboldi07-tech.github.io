@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "5493364383170";
+const WHATSAPP_NUMBER = "5493364273260";
 
 function openWhatsApp(message) {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
