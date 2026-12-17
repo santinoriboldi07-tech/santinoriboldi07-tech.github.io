@@ -1,83 +1,103 @@
-/* RIBOLDI TECH - JavaScript principal
-   Funciones: menú adaptable y envío de solicitudes de presupuesto por WhatsApp.
-*/
+const WHATSAPP_NUMBER = "5493364383170";
 
-(() => {
-  'use strict';
+function openWhatsApp(message) {
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
 
-  const WHATSAPP_NUMBER = '5493364273260';
+// Menú para celulares
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#mainNav");
 
-  // Menú para celulares: admite distintos nombres habituales de clases e IDs.
-  const menuButton = document.querySelector(
-    '#menu-toggle, #menuToggle, .menu-toggle, .menu-btn, [data-menu-toggle]'
-  );
-  const navigation = document.querySelector(
-    '#nav-links, #navLinks, .nav-links, .navbar-menu, .navigation'
-  );
+menuToggle?.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
 
-  if (menuButton && navigation) {
-    menuButton.addEventListener('click', () => {
-      const isOpen = navigation.classList.toggle('active');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
+// Cerrar menú al seleccionar una sección
+mainNav?.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
 
-    navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navigation.classList.remove('active');
-        menuButton.setAttribute('aria-expanded', 'false');
+    if (menuToggle) {
+      menuToggle.textContent = "☰";
+    }
+  });
+});
+
+// Formulario de presupuesto
+document.querySelector("#quoteForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const data = new FormData(event.currentTarget);
+
+  const message = [
+    "Hola RIBOLDI TECH. Quisiera solicitar un presupuesto.",
+    "",
+    `Nombre: ${data.get("name")}`,
+    `Teléfono: ${data.get("phone") || "No indicado"}`,
+    `Equipo: ${data.get("device")}`,
+    `Servicio: ${data.get("service")}`,
+    `Problema: ${data.get("message")}`
+  ].join("\n");
+
+  openWhatsApp(message);
+});
+
+// Seguimiento de reparaciones
+document.querySelector("#trackingForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const code = document.querySelector("#trackingCode").value.trim();
+
+  if (!code) return;
+
+  const message =
+    `Hola RIBOLDI TECH. Quisiera consultar el estado de mi reparación. Mi código de seguimiento es: ${code}.`;
+
+  openWhatsApp(message);
+});
+
+// Año automático en el pie de página
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+// Animaciones suaves al desplazarse
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+// Marcar la sección activa en el menú
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === `#${entry.target.id}`
+        );
       });
-    });
-  }
+    }
+  });
+}, {
+  rootMargin: "-35% 0px -55% 0px"
+});
 
-  // Busca el formulario de contacto/presupuesto.
-  const quoteForm = document.querySelector(
-    '#presupuestoForm, #formPresupuesto, #contactForm, #contact-form, #consultaForm, form[data-quote-form]'
-  );
-
-  if (quoteForm) {
-    quoteForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const formData = new FormData(quoteForm);
-      const getValue = (...keys) => {
-        for (const key of keys) {
-          const value = formData.get(key);
-          if (value !== null && String(value).trim() !== '') {
-            return String(value).trim();
-          }
-        }
-        return '';
-      };
-
-      const nombre = getValue('nombre', 'name', 'nombreCompleto');
-      const telefono = getValue('telefono', 'teléfono', 'phone', 'celular');
-      const email = getValue('email', 'correo');
-      const servicio = getValue('servicio', 'service', 'tipoServicio');
-      const mensaje = getValue('mensaje', 'message', 'consulta', 'descripcion');
-
-      if (!nombre || !telefono || !servicio) {
-        alert('Por favor, completá tu nombre, teléfono y el servicio que necesitás.');
-        return;
-      }
-
-      const whatsappMessage = [
-        'Hola, RIBOLDI TECH. Quiero solicitar un presupuesto.',
-        '',
-        `Nombre: ${nombre}`,
-        `Teléfono: ${telefono}`,
-        email ? `Correo: ${email}` : '',
-        `Servicio solicitado: ${servicio}`,
-        mensaje ? `Detalles: ${mensaje}` : ''
-      ].filter(Boolean).join('\n');
-
-      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-      window.open(whatsappURL, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  // Actualiza automáticamente el año del pie de página si existe ese elemento.
-  const yearElement = document.querySelector('#current-year, #year, [data-current-year]');
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-})();
+sections.forEach(section => {
+  sectionObserver.observe(section);
+});
