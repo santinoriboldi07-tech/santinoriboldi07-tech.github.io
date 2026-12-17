@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2c">
+  <meta name="description" content="RIBOLDI TECH: mantenimiento, reparación y optimización de computadoras. Solicitá tu presupuesto por WhatsApp.">
+  <title>RIBOLDI TECH | Servicio técnico informático</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="RIBOLDI TECH, inicio">
+        <span class="brand-mark">R<span>.</span></span>
+        <span class="brand-name">RIBOLDI <b>TECH</b><small>SERVICIO TÉCNICO</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#seguimiento" class="nav-link">Seguimiento</a>
+        <a href="#contacto" class="nav-link nav-cta">Solicitar presupuesto <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="status-dot"></span> SOLUCIONES INFORMÁTICAS</div>
+          <h1>Tu tecnología,<br>en <span class="gradient-text">buenas manos.</span></h1>
+          <p class="hero-description">Mantenimiento, reparación y optimización de computadoras. Soluciones confiables para que tu tecnología vuelva a funcionar como debe.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacto">Solicitar presupuesto <span>↗</span></a>
+            <a class="button button-ghost" href="#servicios">Explorar servicios <span>↓</span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-icon">✦</div>
+            <p><strong>Atención personalizada</strong><br><span>Te acompañamos en cada paso.</span></p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+          <div class="visual-glow"></div>
+          <div class="tech-orbit orbit-a"></div><div class="tech-orbit orbit-b"></div>
+          <div class="device-card">
+            <div class="device-top"><span></span><span></span><span></span><small>RIBOLDI TECH / SYSTEM</small></div>
+            <div class="device-screen">
+              <div class="screen-logo">R<span>.</span></div>
+              <div class="screen-line line-long"></div><div class="screen-line line-short"></div>
+              <div class="screen-status"><i></i> SISTEMA OPTIMIZADO</div>
+              <div class="screen-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            </div>
+            <div class="device-base"></div>
+          </div>
+          <div class="float-chip chip-top"><span>✦</span> Diagnóstico técnico</div>
+          <div class="float-chip chip-bottom"><span class="chip-check">✓</span> Soluciones a tu medida</div>
+          <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#servicios"><span></span> DESLIZÁ PARA DESCUBRIR</a>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div><strong>01</strong><span>Diagnóstico</span></div>
+        <div><strong>02</strong><span>Presupuesto claro</span></div>
+        <div><strong>03</strong><span>Trabajo cuidadoso</span></div>
+        <div><strong>04</strong><span>Atención personalizada</span></div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="servicios">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">QUÉ PODEMOS HACER</div><h2>Soluciones para cada<br><span class="gradient-text">necesidad.</span></h2></div>
+          <p>Elegí el servicio que necesitás. Si no encontrás lo que buscás, escribinos y lo evaluamos.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">⌘</div><span class="service-number">01 / MANTENIMIENTO</span><h3>Mantenimiento de PC</h3><p>Limpieza interna, revisión general y mantenimiento preventivo para cuidar tu equipo.</p><a href="#contacto" class="service-link" data-service="Mantenimiento de PC">Consultar servicio <span>↗</span></a></article>
+          <article class="service-card reveal reveal-delay-1"><div class="service-icon">⚙</div><span class="service-number">02 / REPARACIÓN</span><h3>Reparación de equipos</h3><p>Evaluación de fallas y asistencia para resolver problemas de funcionamiento.</p><a href="#contacto" class="service-link" data-service="Reparación de equipos">Consultar servicio <span>↗</span></a></article>
+          <article class="service-card reveal reveal-delay-2"><div class="service-icon">▣</div><span class="service-number">03 / SOFTWARE</span><h3>Instalación de Windows</h3><p>Instalación y configuración del sistema operativo y programas esenciales.</p><a href="#contacto" class="service-link" data-service="Instalación de Windows">Consultar servicio <span>↗</span></a></article>
+          <article class="service-card reveal"><div class="service-icon">◈</div><span class="service-number">04 / OPTIMIZACIÓN</span><h3>Optimización de PC</h3><p>Revisión del rendimiento y ajustes para mejorar la experiencia de uso.</p><a href="#contacto" class="service-link" data-service="Optimización de PC">Consultar servicio <span>↗</span></a></article>
+          <article class="service-card reveal reveal-delay-1"><div class="service-icon">⬡</div><span class="service-number">05 / COMPONENTES</span><h3>Hardware y componentes</h3><p>Asesoramiento, revisión y asistencia para actualizaciones de hardware.</p><a href="#contacto" class="service-link" data-service="Hardware y componentes">Consultar servicio <span>↗</span></a></article>
+          <article class="service-card reveal reveal-delay-2"><div class="service-icon">⌁</div><span class="service-number">06 / ASISTENCIA</span><h3>Asistencia informática</h3><p>Ayuda para configurar dispositivos, resolver inconvenientes y despejar dudas.</p><a href="#contacto" class="service-link" data-service="Asistencia informática">Consultar servicio <span>↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-panel"><div class="panel-corner">R / TECH</div><div class="big-r">R<span>.</span></div><div class="panel-caption">TECNOLOGÍA · SERVICIO · CONFIANZA</div><div class="panel-lines"><i></i><i></i><i></i></div></div>
+          <div class="about-stamp">COMPROMISO<br><b>EN CADA<br>DETALLE</b></div>
+        </div>
+        <div class="about-copy reveal reveal-delay">
+          <div class="eyebrow">SOBRE RIBOLDI TECH</div>
+          <h2>La tecnología funciona mejor cuando <span class="gradient-text">estás bien acompañado.</span></h2>
+          <p>En RIBOLDI TECH trabajamos para ofrecer soluciones informáticas claras y adaptadas a cada necesidad. Queremos que sepas qué le pasa a tu equipo, qué alternativas tenés y cuál es el próximo paso.</p>
+          <div class="value-list"><div><span>✓</span><p><b>Comunicación clara</b><small>Te explicamos cada etapa del servicio.</small></p></div><div><span>✓</span><p><b>Atención personalizada</b><small>Cada equipo y cada consulta importan.</small></p></div><div><span>✓</span><p><b>Trabajo responsable</b><small>Priorizamos el cuidado de tus dispositivos.</small></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-heading centered reveal"><div class="eyebrow">ASÍ TRABAJAMOS</div><h2>Simple, claro y <span class="gradient-text">sin vueltas.</span></h2><p>Un proceso pensado para que sepas qué esperar desde el primer contacto.</p></div>
+        <div class="process-grid">
+          <div class="process-step reveal"><span>01</span><div class="step-line"></div><h3>Nos contactás</h3><p>Contanos qué equipo tenés y qué problema presenta.</p></div>
+          <div class="process-step reveal reveal-delay-1"><span>02</span><div class="step-line"></div><h3>Evaluamos</h3><p>Revisamos la consulta y coordinamos el diagnóstico.</p></div>
+          <div class="process-step reveal reveal-delay-2"><span>03</span><div class="step-line"></div><h3>Presupuesto</h3><p>Te informamos el trabajo recomendado y su costo.</p></div>
+          <div class="process-step reveal reveal-delay-3"><span>04</span><div class="step-line"></div><h3>Solución</h3><p>Con tu aprobación, avanzamos con el servicio.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tracking-section" id="seguimiento">
+      <div class="container tracking-card reveal">
+        <div class="tracking-copy"><div class="eyebrow">SEGUIMIENTO DE SERVICIO</div><h2>¿Querés consultar el estado de tu <span class="gradient-text">reparación?</span></h2><p>Ingresá el código que te proporcionamos al recibir tu equipo. La consulta se enviará directamente a nuestro WhatsApp para confirmar el estado.</p></div>
+        <form id="trackingForm" class="tracking-form"><label for="trackingCode">Código de seguimiento</label><div class="tracking-input-wrap"><input id="trackingCode" name="trackingCode" placeholder="Ej. RT-00125" required><button class="button button-primary" type="submit">Consultar <span>↗</span></button></div><small>¿Todavía no tenés un código? Contactanos para recibir asistencia.</small></form>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="opiniones">
+      <div class="container reviews-inner reveal">
+        <div class="eyebrow">TU OPINIÓN NOS AYUDA</div><h2>Queremos conocer <span class="gradient-text">tu experiencia.</span></h2>
+        <p>¿Ya trabajamos con tu equipo? Contanos cómo fue tu experiencia y ayudanos a seguir mejorando.</p>
+        <a class="button button-ghost" href="https://wa.me/5493364383170?text=Hola%20RIBOLDI%20TECH%2C%20quiero%20compartir%20mi%20experiencia%20con%20el%20servicio." target="_blank" rel="noopener">Compartir mi opinión <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal"><div class="eyebrow">EMPECEMOS</div><h2>Contanos qué necesita tu <span class="gradient-text">equipo.</span></h2><p>Completá el formulario y se abrirá WhatsApp con tu consulta lista para enviar. Te responderemos para avanzar con el presupuesto.</p>
+          <div class="contact-detail"><span>✉</span><div><small>CONTACTO DIRECTO</small><b>WhatsApp</b><a href="https://wa.me/5493364383170" target="_blank" rel="noopener">+54 9 336 438-3170</a></div></div>
+          <div class="contact-detail"><span>⌖</span><div><small>ATENCIÓN</small><b>Consultas y presupuestos</b><p>Coordinamos cada servicio por mensaje.</p></div></div>
+        </div>
+        <form class="quote-form reveal reveal-delay" id="quoteForm">
+          <div class="form-heading"><div><span class="form-kicker">FORMULARIO DE CONTACTO</span><h3>Solicitá tu presupuesto</h3></div><span class="form-spark">✦</span></div>
+          <div class="form-row"><div class="form-field"><label for="customerName">Nombre</label><input id="customerName" name="name" placeholder="Tu nombre" autocomplete="name" required></div><div class="form-field"><label for="customerPhone">Teléfono</label><input id="customerPhone" name="phone" placeholder="Tu número" autocomplete="tel"></div></div>
+          <div class="form-field"><label for="serviceSelect">¿Qué servicio necesitás?</label><select id="serviceSelect" name="service" required><option value="">Seleccioná una opción</option><option>Mantenimiento de PC</option><option>Reparación de equipos</option><option>Instalación de Windows</option><option>Optimización de PC</option><option>Hardware y componentes</option><option>Asistencia informática</option><option>Otro / No estoy seguro</option></select></div>
+          <div class="form-field"><label for="deviceType">Tipo de equipo</label><select id="deviceType" name="device"><option value="">Seleccioná tu equipo</option><option>PC de escritorio</option><option>Notebook</option><option>Otro</option></select></div>
+          <div class="form-field"><label for="problem">Contanos qué sucede</label><textarea id="problem" name="problem" rows="4" placeholder="Describí brevemente el problema o lo que necesitás..."></textarea></div>
+          <button class="button button-primary form-submit" type="submit">Enviar consulta por WhatsApp <span>↗</span></button>
+          <p class="form-note">Al continuar, se abrirá WhatsApp para que puedas revisar y enviar el mensaje.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="brand" href="#inicio"><span class="brand-mark">R<span>.</span></span><span class="brand-name">RIBOLDI <b>TECH</b><small>SERVICIO TÉCNICO</small></span></a><p>Soluciones informáticas con atención personalizada.</p><a href="#top" class="back-top">VOLVER ARRIBA ↑</a></div>
+    <div class="container footer-bottom"><span>© <span id="currentYear"></span> RIBOLDI TECH. Todos los derechos reservados.</span><span>TECNOLOGÍA · SERVICIO · CONFIANZA</span></div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5493364383170?text=Hola%20RIBOLDI%20TECH%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><span>◉</span><b>¿Hablamos?</b></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
