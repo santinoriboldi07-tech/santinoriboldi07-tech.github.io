@@ -172,3 +172,52 @@ input:focus,select:focus,textarea:focus{border-color:#6c98ba;box-shadow:0 0 0 3p
   .testimonial-area{padding:10px 0}
 }
 
+
+/* Identidad de marca, valoración interactiva y navegación inmersiva */
+.hero-brand-lockup{display:flex;align-items:center;gap:13px;margin-bottom:25px}
+.hero-brand-symbol{width:53px;height:53px;display:grid;place-items:center;border-radius:11px;background:var(--navy);color:#fff;font:800 30px Manrope;letter-spacing:-.08em;box-shadow:0 8px 20px rgba(20,43,73,.15)}
+.hero-brand-symbol span{color:#9fc4df}
+.hero-brand-copy strong,.hero-brand-copy small{display:block}
+.hero-brand-copy strong{font:800 15px Manrope;letter-spacing:.13em;color:var(--navy)}
+.hero-brand-copy small{font:700 8px "DM Sans";letter-spacing:.2em;color:#8190a0;margin-top:5px}
+.screen-brand{display:flex;flex-direction:column;align-items:center;color:var(--navy);line-height:1}
+.screen-brand strong{font:800 61px Manrope;letter-spacing:-.1em}
+.screen-brand strong:after{content:"";display:block;width:50px;height:3px;background:#8caac2;margin:10px auto 13px}
+.screen-brand span{font:800 12px Manrope;letter-spacing:.16em}
+.screen-brand small{font:700 7px "DM Sans";letter-spacing:.2em;color:#7e8fa0;margin-top:6px}
+.opinion-section{background:linear-gradient(180deg,#f5f8fa 0%,#fff 100%)}
+.opinion-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.opinion-copy h2{font:800 clamp(30px,3.6vw,42px)/1.15 Manrope;color:var(--navy);letter-spacing:-.045em;margin:14px 0}
+.opinion-copy p{max-width:440px;color:var(--muted);font-size:14px;line-height:1.9}
+.opinion-note{display:flex;align-items:center;gap:9px;margin-top:22px;color:#607286;font-size:12px}
+.opinion-note span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e2eee8;color:#347c61;font-weight:800}
+.rating-panel{padding:30px;background:#fff;border:1px solid #e3eaf0;border-radius:13px;box-shadow:0 18px 45px rgba(20,43,73,.08)}
+.rating-kicker{display:block;font:800 9px "DM Sans";letter-spacing:.18em;color:#8291a0;margin-bottom:18px}
+.rating-options{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.rating-option{appearance:none;border:1px solid #e2e8ee;border-radius:10px;background:#fff;min-height:145px;padding:17px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--navy);cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.rating-option:hover{transform:translateY(-4px);border-color:#9bb6cc;box-shadow:0 9px 20px rgba(20,43,73,.07)}
+.rating-option[aria-pressed="true"]{border-color:#477ca4;background:#eef4f8;box-shadow:0 0 0 3px #477ca41c}
+.rating-emoji{font-size:34px;line-height:1.2}
+.rating-option strong{font:800 13px Manrope}
+.rating-option small{font-size:9px;color:#8793a0;text-align:center}
+.rating-feedback{min-height:20px;margin:17px 0 0;text-align:center;color:#68788a;font-size:11px}
+.rating-feedback.is-selected{color:#28649a;font-weight:700}
+.scroll-progress{position:fixed;top:0;left:0;width:0;height:3px;background:#477fa8;z-index:50;transition:width .08s linear}
+.back-to-top{position:fixed;right:25px;bottom:84px;z-index:14;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy);border:1px solid #dce5ec;box-shadow:0 5px 18px #142b4918;font-size:20px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-to-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.hero-brand-lockup{animation:brandArrive .7s ease both}
+@keyframes brandArrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){
+ .opinion-layout{grid-template-columns:1fr;gap:25px}
+ .rating-panel{padding:20px 14px}
+ .rating-options{gap:7px}
+ .rating-option{min-height:132px;padding:13px 5px}
+ .rating-option small{font-size:8px}
+ .hero-brand-lockup{margin-bottom:20px}
+ .back-to-top{right:17px;bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-brand-lockup{animation:none}
+ .rating-option,.back-to-top{transition:none}
+}
+
