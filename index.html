@@ -13,6 +13,7 @@
   <script src="index.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="RIBOLDI TECH, inicio">
@@ -34,6 +35,10 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
+          <div class="hero-brand-lockup">
+            <span class="hero-brand-symbol" aria-hidden="true">R<span>.</span></span>
+            <span class="hero-brand-copy"><strong>RIBOLDI TECH</strong><small>SERVICIO TÉCNICO</small></span>
+          </div>
           <span class="eyebrow"><span class="eyebrow-line"></span> SOPORTE Y MANTENIMIENTO INFORMÁTICO</span>
           <h1>Tecnología en buenas manos.</h1>
           <p class="hero-lead">Soluciones confiables para que tu computadora funcione como debe. Atención clara, trabajo responsable y asesoramiento personalizado.</p>
@@ -48,7 +53,7 @@
             <div class="visual-top"><span></span><span></span><span></span><small>RIBOLDI TECH</small></div>
             <div class="monitor">
               <div class="monitor-screen">
-                <div class="screen-logo">R<span>.</span></div>
+                <div class="screen-brand"><strong>R.</strong><span>RIBOLDI TECH</span><small>SERVICIO TÉCNICO</small></div>
                 <div class="screen-rule"></div>
                 <div class="screen-line short"></div>
                 <div class="screen-line"></div>
@@ -164,10 +169,29 @@
       </div>
     </section>
 
-    <section class="section" id="opiniones">
-      <div class="container testimonial-area reveal">
-        <div class="section-heading"><span class="eyebrow">EXPERIENCIA DEL CLIENTE</span><h2>Tu opinión nos ayuda a mejorar</h2><p>¿Ya trabajamos con tu equipo? Nos gustaría conocer tu experiencia.</p></div>
-        <a class="button button-secondary" href="https://wa.me/5493364383170?text=Hola%20RIBOLDI%20TECH%2C%20quiero%20compartir%20mi%20opini%C3%B3n%20sobre%20el%20servicio." target="_blank" rel="noopener">Compartir mi opinión <span>→</span></a>
+    <section class="section opinion-section" id="opiniones">
+      <div class="container opinion-layout">
+        <div class="opinion-copy reveal">
+          <span class="eyebrow">EXPERIENCIA DEL CLIENTE</span>
+          <h2>¿Cómo fue tu experiencia?</h2>
+          <p>Tu opinión nos ayuda a mejorar la atención y el servicio técnico. Elegí la opción que mejor represente tu experiencia.</p>
+          <div class="opinion-note"><span>✓</span> Es rápido y no necesitás salir de esta página.</div>
+        </div>
+        <div class="rating-panel reveal">
+          <span class="rating-kicker">CALIFICÁ TU EXPERIENCIA</span>
+          <div class="rating-options" role="group" aria-label="Seleccioná cómo fue tu experiencia">
+            <button class="rating-option" type="button" data-rating="Malo" aria-pressed="false">
+              <span class="rating-emoji" aria-hidden="true">😞</span><strong>Malo</strong><small>Hay cosas por mejorar</small>
+            </button>
+            <button class="rating-option" type="button" data-rating="Bueno" aria-pressed="false">
+              <span class="rating-emoji" aria-hidden="true">🙂</span><strong>Bueno</strong><small>Buena experiencia</small>
+            </button>
+            <button class="rating-option" type="button" data-rating="Excelente" aria-pressed="false">
+              <span class="rating-emoji" aria-hidden="true">🤩</span><strong>Excelente</strong><small>Quedé muy conforme</small>
+            </button>
+          </div>
+          <p class="rating-feedback" id="ratingFeedback" role="status" aria-live="polite">Seleccioná una opción para dejar tu valoración.</p>
+        </div>
       </div>
     </section>
 
@@ -206,6 +230,7 @@
     <div class="container footer-bottom"><span>© <span id="year"></span> RIBOLDI TECH. Todos los derechos reservados.</span><a href="#inicio">Volver arriba ↑</a></div>
   </footer>
 
+  <a class="back-to-top" href="#inicio" aria-label="Volver al inicio">↑</a>
   <a class="floating-whatsapp" href="https://wa.me/5493364383170?text=Hola%20RIBOLDI%20TECH%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">W</a>
 </body>
 </html>
