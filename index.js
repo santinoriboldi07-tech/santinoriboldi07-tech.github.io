@@ -121,45 +121,7 @@ document.getElementById("quoteForm")?.addEventListener("submit", event => {
 // AÑO AUTOMÁTICO
 document.getElementById("year").textContent =
   new Date().getFullYear();
-// ==================================
-// INTERACCIÓN 3D - RIBOLDI TECH
-// ==================================
 
-const hardwareScene = document.getElementById("hardwareScene");
-const heroVisual = document.querySelector(".hero-visual");
-
-if (hardwareScene && heroVisual) {
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (!reduceMotion) {
-    heroVisual.addEventListener("pointermove", event => {
-      const rect = heroVisual.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      const rotateY = (x - 0.5) * 13;
-      const rotateX = (0.5 - y) * 10;
-
-      hardwareScene.style.setProperty(
-        "--tilt-x",
-        `${rotateX}deg`
-      );
-
-      hardwareScene.style.setProperty(
-        "--tilt-y",
-        `${rotateY}deg`
-      );
-    });
-
-    heroVisual.addEventListener("pointerleave", () => {
-      hardwareScene.style.setProperty("--tilt-x", "0deg");
-      hardwareScene.style.setProperty("--tilt-y", "0deg");
-    });
-  }
-}
 /* ==================================
    BOTONES 3D - RIBOLDI TECH
 ================================== */
