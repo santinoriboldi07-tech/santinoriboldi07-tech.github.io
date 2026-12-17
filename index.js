@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '5493364383170';
+  const WHATSAPP_NUMBER = '5493364273260';
 
   // Menú para celulares: admite distintos nombres habituales de clases e IDs.
   const menuButton = document.querySelector(
