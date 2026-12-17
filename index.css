@@ -1738,3 +1738,24 @@ button, input, select, textarea {
     transition: none !important;
   }
 }
+/* RECUPERAR VISIBILIDAD DE TODA LA PÁGINA */
+
+.reveal,
+.reveal-scale,
+.reveal-left,
+.reveal-right,
+.revealed {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Evitar que las secciones queden ocultas */
+section,
+.hero,
+.hero-content,
+.hero-visual,
+.service-card,
+.feature-card {
+  visibility: visible;
+}
