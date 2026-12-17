@@ -121,3 +121,103 @@ document.getElementById("quoteForm")?.addEventListener("submit", event => {
 // AÑO AUTOMÁTICO
 document.getElementById("year").textContent =
   new Date().getFullYear();
+// ==================================
+// INTERACCIÓN 3D - RIBOLDI TECH
+// ==================================
+
+const hardwareScene = document.getElementById("hardwareScene");
+const heroVisual = document.querySelector(".hero-visual");
+
+if (hardwareScene && heroVisual) {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reduceMotion) {
+    heroVisual.addEventListener("pointermove", event => {
+      const rect = heroVisual.getBoundingClientRect();
+
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 13;
+      const rotateX = (0.5 - y) * 10;
+
+      hardwareScene.style.setProperty(
+        "--tilt-x",
+        `${rotateX}deg`
+      );
+
+      hardwareScene.style.setProperty(
+        "--tilt-y",
+        `${rotateY}deg`
+      );
+    });
+
+    heroVisual.addEventListener("pointerleave", () => {
+      hardwareScene.style.setProperty("--tilt-x", "0deg");
+      hardwareScene.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+}
+/* ==================================
+   BOTONES 3D - RIBOLDI TECH
+================================== */
+
+button,
+.btn,
+a.button,
+input[type="submit"] {
+  position: relative;
+  transform: translateY(0);
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background-color .22s ease;
+  box-shadow:
+    0 5px 0 rgba(13, 48, 76, .28),
+    0 9px 18px rgba(13, 48, 76, .13);
+  cursor: pointer;
+}
+
+/* Elevación al pasar el cursor */
+@media (hover: hover) {
+  button:hover,
+  .btn:hover,
+  a.button:hover,
+  input[type="submit"]:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 9px 0 rgba(13, 48, 76, .25),
+      0 15px 24px rgba(13, 48, 76, .18);
+  }
+}
+
+/* Efecto al presionar */
+button:active,
+.btn:active,
+a.button:active,
+input[type="submit"]:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 rgba(13, 48, 76, .25),
+    0 4px 9px rgba(13, 48, 76, .12);
+}
+
+/* Botones secundarios */
+.btn-secondary,
+button.secondary {
+  box-shadow:
+    0 4px 0 rgba(70, 120, 155, .22),
+    0 8px 15px rgba(13, 48, 76, .08);
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .btn,
+  a.button,
+  input[type="submit"] {
+    transition: none;
+  }
+}
