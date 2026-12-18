@@ -1,0 +1,16 @@
+{
+  "RT-0001": {
+    "equipo": "Notebook Lenovo",
+    "estado": "En diagnóstico",
+    "paso": 2,
+    "actualizado": "18/12/2026",
+    "nota": "Revisando temperatura y estado del SSD."
+  },
+  "RT-0002": {
+    "equipo": "PC de escritorio",
+    "estado": "Listo para retirar",
+    "paso": 4,
+    "actualizado": "17/12/2026",
+    "nota": "Mantenimiento completo y Windows optimizado."
+  }
+}
