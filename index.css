@@ -369,21 +369,78 @@ h1 em, h2 em {
   color: var(--muted);
 }
 
-.hero-bottom {
+/* Carrusel simple del hero (5 diapositivas) */
+.hero-carousel {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-top: 16px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  margin-top: 8px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(11, 29, 53, 0.05);
+  display: grid;
+  gap: 10px;
 }
 
-.hero-line {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+.hero-carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-carousel-counter {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hero-carousel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-carousel-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.hero-carousel-btn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.hero-slide {
+  display: none;
+  gap: 4px;
+}
+
+.hero-slide.is-active {
+  display: grid;
+}
+
+.hero-slide b {
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.hero-slide p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
 /* Trust strip */
@@ -396,6 +453,7 @@ h1 em, h2 em {
 }
 
 .trust-item {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
