@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Transiciones de entrada (reveal) con respaldo si el observer no dispara
+  // 4. Transiciones de entrada (reveal) con respaldo
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   const showElement = (el) => {
     if (el.classList.contains("is-visible")) return;
@@ -66,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     reveals.forEach((el) => observer.observe(el));
 
-    // Respaldo: si algo quedó visible o cerca del viewport al cargar/scrollear, lo muestra
     const revealNearViewport = () => {
       const triggerY = window.innerHeight * 1.05;
       reveals.forEach((el) => {
@@ -84,16 +83,60 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach(showElement);
   }
 
-  // 5. Seguimiento por código -> WhatsApp
+  // 5. Seguimiento semi-automático (ordenes.json + respaldo WhatsApp)
   const trackingForm = document.getElementById("trackingForm");
-  trackingForm?.addEventListener("submit", (e) => {
+  const trackingResult = document.getElementById("trackingResult");
+
+  trackingForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("trackingCode");
     const code = input?.value.trim().toUpperCase();
-    if (!code) return;
+    if (!code || !trackingResult) return;
 
-    const msg = `Hola RIBOLDI TECH, quiero consultar el estado de mi equipo. Código de seguimiento: ${code}`;
-    window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    const waMsg = `Hola RIBOLDI TECH, quiero consultar el estado de mi equipo. Código de seguimiento: ${code}`;
+    const waUrl = buildWhatsAppUrl(waMsg);
+
+    trackingResult.hidden = false;
+    trackingResult.innerHTML = `<small>Buscando orden ${code}...</small>`;
+
+    try {
+      const res = await fetch(`ordenes.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("No se pudo cargar ordenes.json");
+      const orders = await res.json();
+      const order = orders[code];
+
+      if (!order) {
+        trackingResult.innerHTML = `
+          <div>No encontramos el código <b>${code}</b> en el listado público.</div>
+          <a class="tracking-wa-link" href="${waUrl}" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+        `;
+        return;
+      }
+
+      const step = Math.min(Math.max(Number(order.paso) || 1, 1), 4);
+      const bars = [1, 2, 3, 4]
+        .map((n) => `<span class="${n <= step ? "is-done" : ""}"></span>`)
+        .join("");
+
+      trackingResult.innerHTML = `
+        <div class="tracking-result-top">
+          <b>${code} · ${order.equipo || "Equipo"}</b>
+          <span class="tracking-badge">${order.estado || "En proceso"}</span>
+        </div>
+        <div class="tracking-steps" aria-label="Progreso ${step} de 4">${bars}</div>
+        ${order.nota ? `<small>${order.nota}</small>` : ""}
+        <div class="tracking-result-top">
+          <small>Actualizado: ${order.actualizado || "—"}</small>
+          <a class="tracking-wa-link" href="${waUrl}" target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
+        </div>
+      `;
+    } catch {
+      window.open(waUrl, "_blank", "noopener");
+      trackingResult.innerHTML = `
+        <div>Abrimos WhatsApp con tu consulta para <b>${code}</b>.</div>
+        <a class="tracking-wa-link" href="${waUrl}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo ↗</a>
+      `;
+    }
   });
 
   // 6. Opiniones con emojis
