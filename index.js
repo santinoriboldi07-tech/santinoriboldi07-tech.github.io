@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "5493364383170";
+const WHATSAPP_NUMBER = "5493364273260";
 
 // MENÚ PARA CELULARES
 const menuToggle = document.getElementById("menuToggle");
@@ -96,7 +96,7 @@ document.querySelectorAll(".rating-option").forEach(button => {
   });
 });
 
-// FORMULARIO DE PRESUPUESTO
+// FORMULARIO DE PRESUPUESTA
 document.getElementById("quoteForm")?.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -121,26 +121,6 @@ document.getElementById("quoteForm")?.addEventListener("submit", event => {
 // AÑO AUTOMÁTICO
 document.getElementById("year").textContent =
   new Date().getFullYear();
-
-/* ==================================
-   BOTONES 3D - RIBOLDI TECH
-================================== */
-
-button,
-.btn,
-a.button,
-input[type="submit"] {
-  position: relative;
-  transform: translateY(0);
-  transition:
-    transform .22s ease,
-    box-shadow .22s ease,
-    background-color .22s ease;
-  box-shadow:
-    0 5px 0 rgba(13, 48, 76, .28),
-    0 9px 18px rgba(13, 48, 76, .13);
-  cursor: pointer;
-}
 
 /* Elevación al pasar el cursor */
 @media (hover: hover) {
