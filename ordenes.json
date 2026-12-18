@@ -4,7 +4,7 @@
     "estado": "En diagnóstico",
     "paso": 2,
     "actualizado": "18/12/2026",
-    "nota": "Revisando temperatura y estado del SSD."
+    "nota": "Revisando temperatura y estado del SSD (REV-TER / REV-ALM)."
   },
   "RT-0002": {
     "equipo": "PC de escritorio",
@@ -12,5 +12,19 @@
     "paso": 4,
     "actualizado": "17/12/2026",
     "nota": "Mantenimiento completo y Windows optimizado."
+  },
+  "RT-0003": {
+    "equipo": "Notebook HP",
+    "estado": "Recibido",
+    "paso": 1,
+    "actualizado": "18/12/2026",
+    "nota": "Equipo ingresado para revisión general."
+  },
+  "RT-0004": {
+    "equipo": "PC de escritorio",
+    "estado": "Recibido",
+    "paso": 1,
+    "actualizado": "18/12/2026",
+    "nota": "Ingreso inicial pendiente de diagnóstico (REV-ENG)."
   }
 }
