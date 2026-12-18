@@ -42,7 +42,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Transiciones de entrada (reveal) con respaldo
+  // 4. Carrusel simple del hero (5 diapositivas)
+  const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+  const heroCounter = document.getElementById("heroSlideCounter");
+  const heroPrev = document.getElementById("heroPrev");
+  const heroNext = document.getElementById("heroNext");
+
+  if (heroSlides.length > 0) {
+    let currentSlide = 0;
+
+    const renderHeroSlide = (index) => {
+      currentSlide = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === currentSlide);
+      });
+      if (heroCounter) {
+        heroCounter.textContent = `${String(currentSlide + 1).padStart(2, "0")} / ${String(heroSlides.length).padStart(2, "0")}`;
+      }
+    };
+
+    heroPrev?.addEventListener("click", () => renderHeroSlide(currentSlide - 1));
+    heroNext?.addEventListener("click", () => renderHeroSlide(currentSlide + 1));
+    renderHeroSlide(0);
+  }
+
+  // 5. Transiciones de entrada (reveal) con respaldo
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   const showElement = (el) => {
     if (el.classList.contains("is-visible")) return;
@@ -83,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach(showElement);
   }
 
-  // 5. Seguimiento semi-automático (ordenes.json + respaldo WhatsApp)
+  // 6. Seguimiento semi-automático (ordenes.json + respaldo WhatsApp)
   const trackingForm = document.getElementById("trackingForm");
   const trackingResult = document.getElementById("trackingResult");
 
@@ -139,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. Opiniones con emojis
+  // 7. Opiniones con emojis
   const ratingButtons = document.querySelectorAll(".rating-option");
   const ratingFeedback = document.getElementById("ratingFeedback");
   const ratingMessages = {
@@ -169,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Formulario de presupuesto -> WhatsApp
+  // 8. Formulario de presupuesto -> WhatsApp
   const quoteForm = document.getElementById("quoteForm");
   quoteForm?.addEventListener("submit", (e) => {
     e.preventDefault();
