@@ -336,7 +336,7 @@
       </div>
     </div>
 
-    <form class="quote-form reveal" id="quoteForm">
+    <form class="quote-form" id="quote-form">
       <div class="form-row">
         <label>Tu nombre
           <input name="nombre" type="text" placeholder="¿Cómo te llamás?" required>
@@ -406,6 +406,22 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, {threshold: 0.1});
 reveals.forEach(r => observer.observe(r));
+</script>
+  <script>
+document.getElementById('quote-form').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const nombre = this.querySelector('[name="nombre"]').value;
+  const telefono = this.querySelector('[name="telefono"]').value;
+  const equipo = this.querySelector('[name="equipo"]').value;
+  const servicio = this.querySelector('[name="servicio"]').value;
+  const mensaje = this.querySelector('[name="mensaje"]').value;
+
+  const texto = `Hola Riboldi Tech! Soy ${nombre}. Mi teléfono es ${telefono}. Tengo ${equipo} y necesito ${servicio}. ${mensaje}`;
+  
+  const url = 'https://wa.me/5493364273260?text=' + encodeURIComponent(texto);
+  window.open(url, '_blank');
+});
 </script>
 </body>
 </html>
