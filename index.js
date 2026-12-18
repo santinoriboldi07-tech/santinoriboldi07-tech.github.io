@@ -97,7 +97,7 @@ document.querySelectorAll(".rating-option").forEach(button => {
 });
 
 // FORMULARIO DE PRESUPUESTA
-document.getElementById("quoteForm")?.addEventListener("submit", event => {
+document.getElementById("quote-Form")?.addEventListener("submit", event => {
   event.preventDefault();
 
   const form = new FormData(event.currentTarget);
