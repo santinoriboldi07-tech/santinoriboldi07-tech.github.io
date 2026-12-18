@@ -398,5 +398,14 @@
    target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">✆</a>
 
 <script src="index.js"></script>
+  <script>
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('revealed'); }
+  });
+}, {threshold: 0.1});
+reveals.forEach(r => observer.observe(r));
+</script>
 </body>
 </html>
