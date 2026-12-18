@@ -692,6 +692,60 @@ h1 em, h2 em {
   color: rgba(255, 255, 255, 0.55);
 }
 
+.tracking-result {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  display: grid;
+  gap: 10px;
+}
+
+.tracking-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tracking-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(158, 197, 255, 0.2);
+  color: #cfe3ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tracking-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tracking-steps span {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tracking-steps span.is-done {
+  background: #4ade80;
+}
+
+.tracking-wa-link {
+  justify-self: start;
+  color: #9ec5ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Opiniones con emojis */
 .rating-panel {
   background: var(--surface);
