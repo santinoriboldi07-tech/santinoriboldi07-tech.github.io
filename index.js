@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "5493364273260";
+const WHATSAPP_NUMBER = "543364273260";
 
 // MENÚ PARA CELULARES
 const menuToggle = document.getElementById("menuToggle");
@@ -122,17 +122,7 @@ document.getElementById("quote-Form")?.addEventListener("submit", event => {
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* Elevación al pasar el cursor */
-@media (hover: hover) {
-  button:hover,
-  .btn:hover,
-  a.button:hover,
-  input[type="submit"]:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 9px 0 rgba(13, 48, 76, .25),
-      0 15px 24px rgba(13, 48, 76, .18);
-  }
+
 }
 
 /* Efecto al presionar */
