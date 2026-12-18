@@ -242,16 +242,20 @@
   <div>
     <span class="eyebrow eyebrow-light">SEGUIMIENTO</span>
     <h2>¿Ya dejaste tu equipo?</h2>
-    <p>Consultanos por WhatsApp el estado de tu servicio con tu código de seguimiento.</p>
+    <p>Ingresá tu código para ver el estado en pantalla o consultanos directo por WhatsApp.</p>
   </div>
 
-  <form id="trackingForm" class="tracking-form">
-    <label for="trackingCode">Código de seguimiento</label>
-    <div>
-      <input id="trackingCode" type="text" placeholder="Ej. RT-0001" required>
-      <button class="button button-light" type="submit">Consultar <span>↗</span></button>
-    </div>
-  </form>
+  <div>
+    <form id="trackingForm" class="tracking-form">
+      <label for="trackingCode">Código de seguimiento</label>
+      <div>
+        <input id="trackingCode" type="text" placeholder="Ej. RT-0001" required>
+        <button class="button button-light" type="submit">Consultar <span>↗</span></button>
+      </div>
+    </form>
+
+    <div class="tracking-result" id="trackingResult" aria-live="polite" hidden></div>
+  </div>
 </section>
 
 <section class="section reviews-section section-shell" id="opiniones">
