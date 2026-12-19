@@ -1,30 +1,11 @@
-{
-  "RT-0001": {
-    "equipo": "Notebook Lenovo",
-    "estado": "En diagnóstico",
-    "paso": 2,
-    "actualizado": "18/12/2026",
-    "nota": "Revisando temperatura y estado del SSD (REV-TER / REV-ALM)."
-  },
-  "RT-0002": {
-    "equipo": "PC de escritorio",
-    "estado": "Listo para retirar",
-    "paso": 4,
-    "actualizado": "17/12/2026",
-    "nota": "Mantenimiento completo y Windows optimizado."
-  },
-  "RT-0003": {
-    "equipo": "Notebook HP",
-    "estado": "Recibido",
+[
+  {
+    "codigo": "RT-0001",
+    "fecha_ingreso": "",
+    "equipo": "",
+    "servicio_falla": "",
+    "codigos_revision": [],
     "paso": 1,
-    "actualizado": "18/12/2026",
-    "nota": "Equipo ingresado para revisión general."
-  },
-  "RT-0004": {
-    "equipo": "PC de escritorio",
-    "estado": "Recibido",
-    "paso": 1,
-    "actualizado": "18/12/2026",
-    "nota": "Ingreso inicial pendiente de diagnóstico (REV-ENG)."
+    "estado_actual": ""
   }
-}
+]
