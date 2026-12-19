@@ -9,5 +9,16 @@
     ],
     "paso": 2,
     "estado_actual": "en diagnostico"
+  },
+  "RT-0002": {
+    "codigo": "RT-0002",
+    "fecha_ingreso": "19/12/2026",
+    "equipo": "notebook",
+    "servicio_falla": "pc lenta",
+    "codigos_revision": [
+      "REV-TERM"
+    ],
+    "paso": 4,
+    "estado_actual": "en reparacion"
   }
 }
