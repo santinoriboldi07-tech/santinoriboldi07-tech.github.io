@@ -1,11 +1,13 @@
-[
-  {
+{
+  "RT-0001": {
     "codigo": "RT-0001",
-    "fecha_ingreso": "",
-    "equipo": "",
-    "servicio_falla": "",
-    "codigos_revision": [],
-    "paso": 1,
-    "estado_actual": ""
+    "fecha_ingreso": "18/12/2026",
+    "equipo": "pc de escritorio",
+    "servicio_falla": "pc lenta",
+    "codigos_revision": [
+      "REV-SO"
+    ],
+    "paso": 2,
+    "estado_actual": "en diagnostico"
   }
-]
+}
